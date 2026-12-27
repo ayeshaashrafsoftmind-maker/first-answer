@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Answer: getting people back on track when connecting an AI account fails</title>
+<meta name="description" content="A product case study and clickable prototype about the TensorPass app, by Ayesha Ashraf.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e6ece8'/%3E%3Cpath d='M3 16h9M20 16h9' stroke='%2312251f' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23cf3f28'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>When connecting an AI account fails, show the way back</h1>
+  <p>The TensorPass app asks for an AI account before anything else. This prototype gives each reported failure its own next step, and keeps the person's question until it is answered.</p>
+  <p class="label">Concept by Ayesha Ashraf. Not made by TensorPass. Nothing here connects to a real account.
+    <a href="https://github.com/ayeshaashrafsoftmind-maker/first-answer#readme">Read the case study</a></p>
+</header>
+<main>
+  <nav aria-label="What goes wrong">
+    <h2>Choose what goes wrong</h2>
+    <div id="cases"></div>
+  </nav>
+  <section class="stage" aria-label="Prototype">
+    <ol id="line" aria-label="Progress to the first answer"></ol>
+    <div class="phone"><div id="screen" aria-live="polite"></div></div>
+    <button id="restart" type="button">Start this case again</button>
+  </section>
+  <aside id="notes" aria-live="polite"></aside>
+</main>
+<noscript><p class="noscript">The prototype needs JavaScript. The case study in the repository does not.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

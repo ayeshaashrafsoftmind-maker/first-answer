@@ -1,0 +1,59 @@
+/* One idea: a line from the question to the answer, which breaks and is joined again. Red marks a break and nothing else. */
+:root { --ground: #e6ece8; --ink: #12251f; --quiet: #4a5f57; --rule: #b9c7c0; --sheet: #fbfdfc; --break: #bf3620; --joined: #0b6a55; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 "Seravek", "Gill Sans Nova", Ubuntu, Calibri, "Segoe UI", sans-serif; }
+header, main { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+header { padding-top: 48px; padding-bottom: 28px; }
+h1 { max-width: 19ch; margin: 0 0 16px; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
+header p { max-width: 64ch; margin: 0 0 10px; font-size: 19px; }
+header .label { color: var(--quiet); font-size: 16px; }
+a { color: var(--joined); }
+h2 { margin: 0 0 10px; font-size: 18px; line-height: 1.3; }
+main { display: grid; grid-template-columns: 250px minmax(320px, 380px) minmax(0, 1fr); gap: 44px; padding-top: 24px; padding-bottom: 72px; align-items: start; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--joined); outline-offset: 2px; }
+#cases { display: grid; }
+#cases button { padding: 11px 0 11px 14px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: start; box-shadow: inset 0 0 0 transparent; }
+#cases button:hover { background: #dbe4df; }
+#cases button[aria-pressed=true] { background: var(--ink); color: #fff; }
+#line { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; text-align: center; color: var(--quiet); }
+#line li { position: relative; padding-top: 24px; }
+#line li::before { content: ""; position: absolute; top: 8px; right: 50%; width: 100%; border-top: 3px dotted var(--rule); }
+#line li:first-child::before { display: none; }
+#line li::after { content: ""; position: absolute; z-index: 1; top: 2px; left: calc(50% - 8px); width: 16px; height: 16px; border: 3px solid var(--rule); border-radius: 50%; background: var(--ground); }
+#line .done { color: var(--ink); }
+#line .done::before { border-top: 3px solid var(--joined); }
+#line .done::after { border-color: var(--joined); background: var(--joined); }
+#line .here { color: var(--ink); }
+#line .here::after { border-color: var(--ink); }
+#line .broken { color: var(--break); font-weight: 600; }
+#line .broken::before { border-top-color: var(--break); }
+#line .broken::after { border-color: var(--break); background: var(--break); }
+.phone { padding: 12px; border-radius: 38px; background: var(--ink); }
+#screen { display: flex; flex-direction: column; min-height: 530px; padding: 40px 24px 24px; border-radius: 27px; background: var(--sheet); }
+#screen h3 { margin: 0 0 12px; font-size: 26px; line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
+#screen h3:focus { outline: none; }
+#screen.bad h3 { color: var(--break); }
+#screen p { margin: 0 0 14px; }
+#screen ol, #screen ul { margin: 0 0 14px; padding-left: 22px; }
+#screen li { margin-bottom: 6px; }
+#screen .small { color: var(--quiet); font-size: 15px; }
+#screen .question { padding: 10px 14px; border-radius: 14px 14px 3px 14px; background: #dfe9e4; }
+#screen .code { margin-bottom: 0; font: 600 30px/1.4 ui-monospace, Consolas, monospace; }
+#screen .timer { color: var(--joined); font-weight: 600; font-variant-numeric: tabular-nums; }
+.actions { display: grid; gap: 10px; margin-top: auto; }
+.actions button { min-height: 48px; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 12px; background: none; }
+.actions button:first-child { background: var(--ink); color: #fff; }
+#screen .support { align-self: flex-start; margin-bottom: 18px; padding: 6px 0; border: 0; background: none; color: var(--joined); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+#restart { display: block; margin: 14px auto 0; padding: 8px; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+#notes p { max-width: 46ch; margin: 0 0 12px; }
+#notes h2:not(:first-child) { margin-top: 26px; }
+.noscript { padding: 0 28px; }
+@media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); } #notes { grid-column: 1 / -1; } }
+@media (max-width: 700px) {
+  header, main { padding-left: 18px; padding-right: 18px; }
+  header { padding-top: 28px; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  #cases { display: flex; gap: 8px; margin: 0 -18px; padding: 2px 18px 8px; overflow-x: auto; }
+  #cases button { flex: none; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 10px; }
+}
